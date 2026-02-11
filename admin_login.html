@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Receptionist Login - Global Hospital</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6f8;color:#222}
+    .header{
+      height:64px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 28px;background:linear-gradient(90deg,#5a00c5 0%,#0ea8ff 100%);color:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08)
+    }
+    .logo{font-weight:700;display:flex;gap:10px;align-items:center}
+    .logo .mark{font-size:18px}
+    .top-links a{color:#fff;text-decoration:none;margin-left:18px;font-weight:600;font-size:13px}
+    .page{
+      display:flex;align-items:center;justify-content:center;padding:40px 20px;height:calc(100vh - 64px)
+    }
+    .card{
+      width:920px;max-width:98%;display:flex;border-radius:24px;overflow:hidden;
+      box-shadow:0 18px 40px rgba(0,0,0,0.12);background:white;
+    }
+    .left{
+      flex:1;background:linear-gradient(180deg,#6b34d9,#5500c8);color:#fff;padding:48px 36px;
+      display:flex;flex-direction:column;justify-content:center;gap:18px;
+    }
+    .left .emoji{font-size:56px}
+    .left h1{font-size:36px}
+    .left p{opacity:.95}
+    .right{
+      flex:1.2;padding:40px 46px;position:relative;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      background:transparent;
+    }
+    .role-pill{
+      position:absolute;top:20px;right:24px;display:flex;gap:8px;
+    }
+    .role-pill button{
+      padding:8px 14px;border-radius:22px;border:2px solid #6b34d9;background:transparent;color:#6b34d9;font-weight:700;cursor:pointer;
+    }
+    .role-pill button.active{background:linear-gradient(180deg,#6b34d9,#4a0fb3);color:#fff;border-color:transparent}
+    h2{margin-bottom:18px;font-size:22px;color:#333}
+    form{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;align-items:center}
+    .row{display:flex;gap:14px;width:100%}
+    input[type="text"],input[type="password"]{
+      width:100%;padding:12px 14px;border-radius:16px;border:1.5px solid #e6e6e6;font-size:15px;outline:none;
+      transition:box-shadow .15s,border-color .15s;
+    }
+    input:focus{border-color:#6b34d9;box-shadow:0 8px 22px rgba(107,52,217,0.12)}
+    .btn{
+      width:160px;padding:12px;border-radius:26px;border:none;background:linear-gradient(180deg,#6b34d9,#4a0fb3);
+      color:#fff;font-weight:700;cursor:pointer;font-size:15px;
+    }
+    .hint{margin-top:10px;font-size:13px;color:#666}
+    @media (max-width:900px){
+      .card{flex-direction:column}
+      .left{padding:26px;text-align:center}
+      .right{padding:28px}
+      .row{flex-direction:column}
+      .role-pill{position:static;margin-bottom:12px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo"><span class="mark">🏥</span><span>Global Hospital</span></div>
+    <div class="top-links">
+      <a href="#">Home</a><a href="#">About</a><a href="#">Contact</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="card" role="main">
+      <div class="left" aria-hidden="true">
+        <div class="emoji">📨</div>
+        <h1>Welcome</h1>
+        <p>Receptionist area — manage appointments and patients</p>
+      </div>
+
+      <div class="right">
+        <div class="role-pill" aria-hidden="true">
+          <button>Patient</button>
+          <button>Doctor</button>
+          <button class="active">Receptionist</button>
+        </div>
+
+        <h2>Receptionist Login</h2>
+
+        <form id="receptionLoginForm" autocomplete="off" novalidate>
+          <div class="row">
+            <input id="user" type="text" placeholder="Username" value="receptionist" required>
+            <input id="pass" type="password" placeholder="Password" value="reception123" required>
+          </div>
+
+          <button type="submit" class="btn">Login</button>
+
+          <div class="hint">Use <strong>receptionist</strong> / <strong>reception123</strong> to test</div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Simple login check and redirect to receptionist dashboard
+    document.getElementById('receptionLoginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value.trim();
+
+      if(u === 'receptionist' && p === 'reception123'){
+        // success -> redirect to receptionist_dashboard.html (same folder)
+        window.location.href = 'admin_dashboard.html';
+      } else {
+        alert('Invalid username or password for receptionist');
+      }
+    });
+  </script>
+</body>
+</html>

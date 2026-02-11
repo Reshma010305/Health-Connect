@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Global Hospital - Doctor List</title>
+    <link rel="stylesheet" href="css\doc_list.css">
+</head>
+<body>
+    <header>
+        <div class="header-bar">
+            <span class="hospital-name">Global Hospital</span>
+            <a href="#" class="logout-btn">Logout</a>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <aside class="sidebar">
+                <ul>
+                    <li>Dashboard</li>
+                    <li class="active">Doctor List</li>
+                    <li>Patient List</li>
+                    <li>Appointment Details</li>
+                    
+                </ul>
+            </aside>
+            <section class="main-content">
+                <h2>WELCOME ADMIN</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchEmail" placeholder="Enter Email ID">
+                    <button onclick="searchDoctor()">Search</button>
+                </div>
+                <table id="doctorTable">
+                    <thead>
+                        <tr>
+                            <th>Doctor Name</th>
+                            <th>Password</th>
+                            <th>Email</th>
+                            <th>Fees</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Table rows rendered by JS -->
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+    <script src="js/doc_list.js"></script>
+</body>
+</html>

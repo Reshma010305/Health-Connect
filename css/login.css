@@ -1,0 +1,153 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+header .logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+header nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+/* Login Container (two-column layout) */
+.login-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  gap: 80px;   /* 🔥 space between Welcome and Login card */
+}
+
+/* Left Welcome Panel */
+.welcome {
+  flex: 1;
+  color: white;
+  text-align: center;
+}
+
+.welcome h1 {
+  font-size: 36px;
+  margin-top: 20px;
+}
+
+/* Right Login Card */
+.form-box {
+  flex: 1.2;
+  max-width: 450px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+/* Tabs */
+.role-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+  font-weight: bold;
+  transition: 0.3s;
+  border-radius: 20px;
+  margin: 0 5px;
+}
+
+.tab-btn.active {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: white;
+}
+
+/* Login Form */
+.login-form {
+  display: none;                /* hidden by default */
+  flex-direction: column;
+  align-items: center;          /* center inputs horizontally */
+  width: 100%;
+}
+
+.login-form.active {
+  display: flex;                /* only active form shows */
+}
+
+.login-form h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  text-align: center;
+  width: 100%;
+}
+
+.login-form input {
+  width: 100%;
+  max-width: 350px;             /* 🔥 keeps all inputs same width */
+  margin: 0 auto 15px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-form input:focus {
+  border-color: #6a11cb;
+  box-shadow: 0 0 5px rgba(106, 17, 203, 0.3);
+}
+
+.login-form button {
+  width: 100%;
+  max-width: 350px;             /* 🔥 button same width as inputs */
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.login-form button:hover {
+  opacity: 0.9;
+}
+

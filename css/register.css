@@ -1,0 +1,259 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f9f9f9; }
+
+header {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  padding: 15px 30px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header .logo { font-size: 18px; font-weight: bold; }
+header nav a {
+  color: white; margin-left: 20px; text-decoration: none; font-weight: bold;
+}
+header nav a:hover { text-decoration: underline; }
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;   /* 🔥 ensures both panels are equal height */
+  min-height: calc(100vh - 60px);
+  padding: 20px;
+}
+
+/* Left panel */
+.welcome {
+  flex: 1; 
+  padding: 60px 40px;   /* bigger padding for balance */
+  color: white;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border-radius: 10px 0 0 10px;
+  display: flex;              /* center content */
+  flex-direction: column;
+  justify-content: center;    /* vertically center */
+}
+.welcome h1 {
+  font-size: 42px; 
+  margin-bottom: 20px;
+}
+.welcome p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.form-box {
+  flex: 1.2;   /* slightly wider than welcome panel */
+  background: white;
+  padding: 40px;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+/* Tabs */
+.role-tabs { display: flex; margin-bottom: 20px; }
+.tab-btn {
+  flex: 1; padding: 10px; cursor: pointer;
+  background: #eee; border: none; font-weight: bold;
+}
+.tab-btn.active { background: #6a11cb; color: white; }
+
+/* Form */
+form { text-align: center; }
+form h2 { margin-bottom: 15px; }
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+}
+form input {
+  padding: 10px; border: 1px solid #ccc; border-radius: 6px;
+}
+form button {
+  width: 100%; margin-top: 15px;
+  padding: 12px; border: none; border-radius: 6px;
+  background: #6a11cb; color: white; font-weight: bold; cursor: pointer;
+}
+form button:hover { background: #2575fc; }
+form p { margin-top: 10px; }
+form a { color: #6a11cb; text-decoration: none; }
+form a:hover { text-decoration: underline; }
+/* About Us Section */
+.about-section {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  padding: 60px 40px;
+}
+.about-container {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.about-left img {
+  max-width: 300px;
+  border-radius: 10px;
+}
+.about-right {
+  flex: 1;
+}
+.about-top {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.about-top h3 {
+  margin-bottom: 8px;
+}
+.about-bottom {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.about-bottom div {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+//* Contact Section with previous purple/blue theme */
+.contact-section {
+  background: linear-gradient(135deg, #6a11cb, #2575fc); /* same as header/welcome */
+  padding: 80px 20px;
+  text-align: center;
+  border-radius: 20px;
+  margin: 40px 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.contact-section h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.contact-section p {
+  margin-bottom: 30px;
+  font-size: 16px;
+  color: #f1f1f1;
+  font-style: italic;
+}
+
+/* Contact Form Card */
+#contactForm {
+  max-width: 650px;
+  margin: 0 auto;
+  background: #ffffffee; /* semi-transparent white */
+  padding: 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+#contactForm .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+  outline: none;
+  background: #f0f8ff;
+  box-shadow: 0 0 8px rgba(106,17,203,0.4);
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #f9f9f9;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  margin-bottom: 15px;   /* 🔥 adds gap after each field */
+}
+
+#contactForm textarea {
+  resize: none;
+  height: 120px;
+  margin-top: 5px;       /* 🔥 extra gap before textarea */
+}
+
+
+/* Button */
+#contactForm button {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#contactForm button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Success/Error Message */
+.contact-response {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  color: #fff;
+}
+/* Contact Section */
+.contact-section {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  padding: 80px 20px;
+  border-radius: 20px;
+  margin: 40px 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+
+  text-align: center;          /* 🔥 ensures heading & text are centered */
+  display: flex;               /* 🔥 centers the form */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-section h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #fff;
+  text-align: center;          /* force heading center */
+}
+
+.contact-section p {
+  margin-bottom: 30px;
+  font-size: 16px;
+  color: #f1f1f1;
+  font-style: italic;
+  text-align: center;          /* force paragraph center */
+}
+
+/* Contact Form Card */
+#contactForm {
+  width: 100%;
+  max-width: 650px;            /* keep form centered and not too wide */
+  margin: 0 auto;              /* center horizontally */
+  background: #ffffffee;
+  padding: 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: left;            /* inputs left aligned, not centered */
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Global Hospital</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header>
+    <div class="logo">👥 Global Hospital</div>
+    <div class="logout"><a href="login.html" onclick="logout()">Logout</a></div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li class="active" onclick="showSection('home')">Dashboard</li>
+        <li onclick="showSection('appointment')">Book Appointment</li>
+        <li onclick="showSection('history')">Appointment History</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Home Section -->
+      <section id="home" class="content-section">
+        <h2>Welcome <span id="username">User</span></h2>
+        <div class="cards">
+          <div class="card" onclick="showSection('appointment')">
+            <div class="icon">💻</div>
+            <h3>Book My Appointment</h3>
+            <a href="#">Book Appointment</a>
+          </div>
+          <div class="card" onclick="showSection('history')">
+            <div class="icon">📎</div>
+            <h3>My Appointments</h3>
+            <a href="#">View Appointment History</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appointment Section -->
+      <section id="appointment" class="content-section" style="display:none;">
+        <h2>Create an Appointment</h2>
+        <form id="appointmentForm">
+          <label>Doctor:</label>
+          <select id="doctor" required>
+            <option value="">Select</option>
+            <option value="Dr. Ganesh">Dr. Ganesh</option>
+            <option value="Dr. Priya">Dr. Priya</option>
+          </select>
+
+          <label>Consultancy Fees:</label>
+          <input type="text" id="fees" value="550">
+
+          <label>Date:</label>
+          <input type="date" id="date" required>
+
+          <label>Time:</label>
+          <input type="time" id="time" required>
+
+          <button type="submit">Create new entry</button>
+        </form>
+      </section>
+
+      <!-- History Section -->
+      <!-- History Section -->
+<section id="history" class="content-section" style="display:none;">
+  <h2>My Appointment History</h2>
+  <table id="historyTable">
+    <thead>
+      <tr>
+        <th>Doctor Name</th>
+        <th>Consultancy Fees</th>
+        <th>Appointment Date</th>
+        <th>Appointment Time</th>
+        <th>Action</th> <!-- 🔥 Added Action column -->
+      </tr>
+    </thead>
+    <tbody id="historyBody">
+      <!-- JS will inject rows here -->
+    </tbody>
+  </table>
+</section>
+
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

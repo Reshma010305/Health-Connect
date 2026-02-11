@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Global Hospital - Dashboard</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#222}
+    .topbar{
+      height:62px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;
+      background:linear-gradient(90deg,#5a00c5 0%,#0ea8ff 100%);color:#fff;
+      box-shadow:0 10px 24px rgba(0,0,0,0.08)
+    }
+    .topbar .left{display:flex;gap:12px;align-items:center;font-weight:700}
+    .topbar .left .mark{font-size:18px}
+    .topbar .right a{color:#fff;text-decoration:none;font-weight:600;margin-left:12px}
+    .layout{
+      display:flex;gap:0;max-width:1400px;margin:0 auto;align-items:flex-start;
+      min-height:calc(100vh - 62px);
+    }
+    .sidebar{
+      min-width:220px;max-width:240px;background:#fafafa;border-right:1px solid #eee;padding:0;overflow:auto;
+      box-shadow:0 8px 32px rgba(60,40,80,0.04);
+      min-height:calc(100vh - 62px);
+    }
+    .sidebar ul{list-style:none;}
+    .sidebar li{
+      padding:16px 27px;border-bottom:1px solid #f1f1f1;color:#444;cursor:pointer;font-weight:600;font-size:17px;transition:.1s;
+    }
+    .sidebar li.active,
+    .sidebar li:focus
+    {background:linear-gradient(90deg,#6b34d9,#4a0fb3);color:#fff}
+    .sidebar li:hover:not(.active){background:#f2f2f2}
+    .main-content {flex:1;padding:36px 46px 70px;}
+    .hidden {display:none !important;}
+    h1,h2 {font-weight:700;text-align:center;letter-spacing:1px;color:#444;}
+    .title {margin:18px 0 36px;}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:36px;align-items:start;max-width:700px;margin:0 auto;}
+    .card{background:transparent;text-align:center;padding:22px 18px;border-radius:12px;}
+    .icon{
+      width:76px;height:76px;margin:0 auto 6px auto;border-radius:16px;
+      display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#6b34d9,#4a0fb3);
+      color:#fff;font-size:34px;box-shadow:0 10px 30px rgba(107,52,217,0.14)
+    }
+    .card h3{margin-top:10px;font-size:19px;color:#333;font-weight:700}
+    .card a{display:inline-block;margin-top:8px;color:#6b34d9;text-decoration:none;font-weight:600;font-size:14px}
+    .foot-note{margin-top:29px;color:#666;font-size:13px;text-align:center}
+    .search-bar {display:flex;justify-content:flex-end;margin-bottom:24px;margin-top:8px;}
+    #searchContact {
+      width:300px;padding:9px 14px;border:1px solid #ccc;border-radius:4px 0 0 4px;outline:none;font-size:1em;
+    }
+    .search-bar button {
+      background:#8b14ce;color:#fff;border:none;border-radius:0 4px 4px 0;padding:9px 22px;cursor:pointer;font-size:1em;margin-left:0;
+    }
+    .search-bar button:hover {background:#6200ea;}
+    table {width:100%;border-collapse:collapse;margin-top:8px;background:#fff;box-shadow:0 0 4px #eee;}
+    th, td {padding:13px 17px;border-bottom:1px solid #eee;text-align:left;font-size:1em;}
+    th {background:#f5f5f5;font-weight:bold;color:#222;}
+    tr:last-child td {border-bottom:none;}
+    @media (max-width:900px){
+      .layout{flex-direction:column;}
+      .sidebar{width:100%;max-width:none;min-width:0;}
+      .sidebar ul{display:flex;}
+      .sidebar li{flex:1;text-align:center;border-bottom:none;border-right:1px solid #eee;}
+      .cards{grid-template-columns:1fr;gap:20px;max-width:100%;}
+      .main-content{padding:24px 7px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left"><span class="mark">🏥</span><span>Global Hospital</span></div>
+    <div class="right">
+      <a href="#" id="logoutBtn">Logout</a>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Sidebar menu">
+      <ul id="menu">
+        <li class="active">Dashboard</li>
+        <li>Patient List</li>
+        <li>Appointment Details</li>
+        <li>Add Doctor</li>
+        <li>Messages</li>
+      </ul>
+    </aside>
+    <main class="main-content">
+      <!-- Dashboard View -->
+      <div id="dashboardView">
+        <div class="title">
+          <h1>WELCOME RECEPTIONIST</h1>
+        </div>
+        <div class="cards">
+          <div class="card" tabindex="0">
+            <div class="icon">🧑‍🤝‍🧑</div>
+            <h3>Patient List</h3>
+            <a href="#" onclick="showTab('Patient List')">View Patients</a>
+          </div>
+        </div>
+        <div class="foot-note">Quick access to the most used receptionist tasks.</div>
+      </div>
+      <!-- Patient List View -->
+      <div id="patientListView" class="hidden">
+        <h2>WELCOME ADMIN</h2>
+        <div class="search-bar">
+          <input type="text" id="searchContact" placeholder="Enter Contact Number">
+          <button onclick="searchPatient()">Search</button>
+        </div>
+        <table id="patientTable">
+          <thead>
+            <tr>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Password</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script>
+    // Sidebar navigation logic
+    const menuItems = document.querySelectorAll('#menu li');
+    const dashboardView = document.getElementById('dashboardView');
+    const patientListView = document.getElementById('patientListView');
+
+    function showTab(tabName) {
+      menuItems.forEach((x) => {
+        if(x.textContent.trim() === tabName) x.classList.add('active');
+        else x.classList.remove('active');
+      });
+      if(tabName === 'Patient List'){
+        dashboardView.classList.add('hidden');
+        patientListView.classList.remove('hidden');
+      } else if(tabName === 'Dashboard'){
+        dashboardView.classList.remove('hidden');
+        patientListView.classList.add('hidden');
+      } else {
+        alert('Feature not implemented yet');
+      }
+    }
+
+    menuItems.forEach(it => {
+      it.addEventListener('click', () => {
+        showTab(it.textContent.trim());
+      });
+    });
+
+    // Dashboard card navigation
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          card.querySelector('a')?.click();
+        }
+      });
+    });
+
+    // Patient Table JS
+    const patients = [
+      { firstName: "Ram", lastName: "Kumar", email: "ram@gmail.com", contact: "7896543210", password: "ram123" },
+      { firstName: "Alia", lastName: "Bhat", email: "alia@gmail.com", contact: "8787989800", password: "alia123" },
+      { firstName: "Shahrukh", lastName: "Khan", email: "shahrukh@gmail.com", contact: "7978797800", password: "shahrukh123" },
+      { firstName: "Kishan", lastName: "Lal", email: "kishansmart10@gmail.com", contact: "9876543210", password: "kishan123" },
+      { firstName: "Gautam", lastName: "Shankaram", email: "gautam@gmail.com", contact: "9999999999", password: "gautam123" },
+      { firstName: "Sushant", lastName: "Singh", email: "sushant@gmail.com", contact: "8887778887", password: "sushant123" },
+      { firstName: "Nancy", lastName: "Deborah", email: "nancy@gmail.com", contact: "8989889888", password: "nancy123" },
+      { firstName: "Kenny", lastName: "Sebastian", email: "kenny@gmail.com", contact: "8797868769", password: "kenny123" }
+    ];
+
+    function renderPatientTable(data) {
+      const tbody = document.querySelector("#patientTable tbody");
+      tbody.innerHTML = "";
+      data.forEach(pt => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${pt.firstName}</td>
+          <td>${pt.lastName}</td>
+          <td>${pt.email}</td>
+          <td>${pt.contact}</td>
+          <td>${pt.password}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+    // Initial render for Patient List
+    renderPatientTable(patients);
+
+    function searchPatient() {
+      const query = document.getElementById("searchContact").value.trim();
+      const filtered = patients.filter(pt => pt.contact.includes(query));
+      renderPatientTable(filtered);
+    }
+
+    // By default, show dashboard, hide patient list
+    dashboardView.classList.remove('hidden');
+    patientListView.classList.add('hidden');
+
+    // Logout logic
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("Logout successful!");
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard - Global Hospital</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div class="logo">👥 Global Hospital</div>
+    <div class="logout"><a href="login.html" onclick="logout()">Logout</a></div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li class="active" onclick="showSection('home')">Dashboard</li>
+        <li onclick="showSection('appointments')">Appointments</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Home -->
+      <section id="home" class="content-section" style="display:block;">
+        <h2>Welcome Dr. <span id="doctorName">Doctor</span></h2>
+        <div class="cards">
+          <div class="card" onclick="showSection('appointments')">
+            <div class="icon">📋</div>
+            <h3>View Appointments</h3>
+            <a href="#">Appointment List</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appointments -->
+      <section id="appointments" class="content-section" style="display:none;">
+        <h2>My Appointments</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Patient Name</th>
+              <th>Date</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentBody">
+            <!-- JS injects rows -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/doctor_dashboard.js"></script>
+</body>
+</html>
